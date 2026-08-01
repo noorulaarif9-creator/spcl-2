@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Happy Friendship Day 💖</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Great+Vibes&family=Outfit:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Canvas Confetti Library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    /* ==========================================================================
+       1. VARIABLES & RESET
+       ========================================================================== */
+    :root {
+      --primary-pink: #FF4F81;
+      --rose-pink: #FF7AA2;
+      --soft-white: #FFFFFF;
+      --cream-bg: #FFF8F8;
+      --dark-text: #2E2E2E;
+      --glass-bg: rgba(255, 255, 255, 0.75);
+      --glass-border: rgba(255, 255, 255, 0.85);
+      --glass-shadow: 0 16px 40px rgba(255, 79, 129, 0.18);
+      --font-body: 'Outfit', 'Poppins', sans-serif;
+      --font-heading: 'Poppins', sans-serif;
+      --font-romantic: 'Great Vibes', cursive;
+      --font-handwriting: 'Caveat', cursive;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body, html {
+      width: 100vw;
+      height: 100vh;
+      font-family: var(--font-body);
+      color: var(--dark-text);
+      background: linear-gradient(135deg, #FFF8F8 0%, #FFEBF1 50%, #FFD6E3 100%);
+      overflow: hidden; 
+      position: fixed;
+      top: 0;
+      left: 0;
+    }
+
+    /* Floating Background Layer */
+    #bg-canvas-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .blur-circle {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.5;
+      animation: floatGlow 12s infinite alternate ease-in-out;
+    }
+
+    .circle-1 {
+      width: 300px;
+      height: 300px;
+      background: var(--primary-pink);
+      top: 10%;
+      left: -50px;
+    }
+
+    .circle-2 {
+      width: 350px;
+      height: 350px;
+      background: var(--rose-pink);
+      bottom: 5%;
+      right: -50px;
+      animation-delay: -4s;
+    }
+
+    @keyframes floatGlow {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, 50px) scale(1.15); }
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -50px;
+      user-select: none;
+      pointer-events: none;
+      animation: floatUp 8s linear infinite;
+      opacity: 0.7;
+      will-change: transform;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
+      20% { opacity: 0.8; }
+      100% { transform: translateY(-110vh) rotate(360deg) scale(1.2); opacity: 0; }
+    }
+
+    /* ==========================================================================
+       2. PAGES & SCROLL CONTROL
+       ========================================================================== */
+    .page {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.95);
+      filter: blur(10px);
+      transition: all 0.5s ease-out;
+      overflow: hidden;
+    }
+
+    #page-3 {
+      overflow-y: auto !important;
+      justify-content: flex-start !important;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .page.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+      filter: blur(0);
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 28px;
+      box-shadow: var(--glass-shadow);
+      padding: 24px 20px;
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      position: relative;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary-pink), var(--rose-pink));
+      color: #fff;
+      border: none;
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(255, 79, 129, 0.35);
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      overflow: hidden;
+      margin-top: 16px;
+      flex-shrink: 0;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 28px rgba(255, 79, 129, 0.45);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      color: var(--primary-pink);
+      margin-bottom: 20px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       PAGE 1: PASSWORD PAGE
+       ========================================================================== */
+    .pass-title {
+      font-family: var(--font-romantic);
+      font-size: 3.2rem;
+      color: var(--primary-pink);
+      margin-bottom: 6px;
+    }
+
+    .pass-subtitle {
+      font-size: 0.9rem;
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    .pin-display {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .pin-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid var(--primary-pink);
+      transition: all 0.2s ease;
+    }
+
+    .pin-dot.filled {
+      background: var(--primary-pink);
+      box-shadow: 0 0 12px var(--primary-pink);
+      transform: scale(1.15);
+    }
+
+    .numpad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 260px;
+      width: 100%;
+    }
+
+    .num-btn {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.85);
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--dark-text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    .num-btn:active {
+      transform: scale(0.92);
+      background: var(--rose-pink);
+      color: #fff;
+    }
+
+    .num-btn.action-btn {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary-pink);
+    }
+
+    .shake {
+      animation: shake 0.4s ease-in-out;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-12px); }
+      40%, 80% { transform: translateX(12px); }
+    }
+
+    /* ==========================================================================
+       PAGE 2: BIRTHDAY / FRIENDSHIP POP (Single Line Title Adjustment)
+       ========================================================================== */
+    .bday-title {
+      font-family: var(--font-heading);
+      font-size: 1.6rem; /* Reduced to fit in single line */
+      font-weight: 700;
+      color: var(--primary-pink);
+      margin-bottom: 6px;
+      white-space: nowrap; /* Forces single line */
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .bday-title span {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(20px) scale(0.5);
+      animation: letterPop 0.5s forwards cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .bday-name {
+      font-family: var(--font-romantic);
+      font-size: 3.8rem;
+      color: var(--primary-pink);
+      margin-bottom: 12px;
+    }
+
+    @keyframes letterPop {
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .wish-text {
+      font-size: 0.98rem;
+      line-height: 1.7;
+      color: #4A4A4A;
+      font-weight: 400;
+      margin-bottom: 20px;
+    }
+
+    /* ==========================================================================
+       PAGE 3: OUR JOURNEY (TIMELINE)
+       ========================================================================== */
+    .timeline {
+      position: relative;
+      max-width: 800px;
+      width: 100%;
+      margin: 0 auto;
+      padding-bottom: 30px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 4px;
+      background: linear-gradient(to bottom, var(--primary-pink), var(--rose-pink));
+      transform: translateX(-50%);
+      border-radius: 2px;
+    }
+
+    .timeline-item {
+      display: flex;
+      justify-content: flex-end;
+      padding-right: 25px;
+      position: relative;
+      margin-bottom: 40px;
+      width: 50%;
+      opacity: 0;
+      transform: translateY(30px) scale(0.95);
+      transition: all 0.5s ease;
+    }
+
+    .timeline-item.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .timeline-item:nth-child(even) {
+      align-self: flex-end;
+      justify-content: flex-start;
+      padding-right: 0;
+      padding-left: 25px;
+      margin-left: 50%;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      top: 18px;
+      right: -10px;
+      width: 18px;
+      height: 18px;
+      background: var(--primary-pink);
+      border: 3px solid #fff;
+      border-radius: 50%;
+      box-shadow: 0 0 10px rgba(255, 79, 129, 0.5);
+      z-index: 2;
+    }
+
+    .timeline-item:nth-child(even) .timeline-dot {
+      right: auto;
+      left: -10px;
+    }
+
+    .journey-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(15px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--glass-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .journey-img {
+      width: 100%;
+      height: auto;
+      max-height: 300px;
+      object-fit: contain;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .journey-date {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary-pink);
+      letter-spacing: 1px;
+    }
+
+    .journey-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+
+    .journey-desc {
+      font-size: 0.9rem;
+      color: #555;
+      line-height: 1.5;
+    }
+
+    /* ==========================================================================
+       PAGE 4: SCRATCH CARD (Smaller Words & UI Reveal Pop)
+       ========================================================================== */
+    .scratch-wrapper {
+      position: relative;
+      width: 270px;
+      height: 270px;
+      margin: 12px auto;
+      border-radius: 24px;
+      padding: 8px;
+      background: linear-gradient(135deg, #FF7AA2, #FF4F81, #FFD6E3);
+      box-shadow: 0 20px 40px rgba(255, 79, 129, 0.3);
+    }
+
+    .scratch-inner-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #FFF8F8;
+      border: 2px dashed rgba(255, 79, 129, 0.4);
+      transition: all 0.5s ease;
+    }
+
+    /* UI Reveal Animation after Scratch */
+    .scratch-inner-frame.reveal-pop {
+      animation: cardPopUp 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+      border: 2px solid var(--primary-pink);
+      box-shadow: 0 10px 25px rgba(255, 79, 129, 0.4);
+    }
+
+    @keyframes cardPopUp {
+      0% { transform: scale(0.85); opacity: 0.7; }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .scratch-voucher {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, #FFF0F5 0%, #FFE4EC 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .scratch-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+      z-index: 2;
+      transition: opacity 0.4s ease;
+      touch-action: none;
+      will-change: transform;
+    }
+
+    /* Smaller Words inside Scratch Card */
+    .voucher-title {
+      font-size: 1rem; /* Made Smaller */
+      font-weight: 700;
+      color: var(--primary-pink);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .voucher-sub {
+      font-family: var(--font-romantic);
+      font-size: 1.15rem; /* Made Smaller & Fits Well */
+      color: #2E2E2E;
+      line-height: 1.35;
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       PAGE 5: LOVE QUIZ
+       ========================================================================== */
+    .quiz-card {
+      max-width: 440px;
+      position: relative;
+    }
+
+    .quiz-progress-container {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 79, 129, 0.15);
+      border-radius: 10px;
+      margin-bottom: 18px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .quiz-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--rose-pink), var(--primary-pink));
+      border-radius: 10px;
+      transition: width 0.4s ease-in-out;
+      box-shadow: 0 0 10px rgba(255, 79, 129, 0.5);
+    }
+
+    .quiz-question {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .quiz-opt-btn {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--glass-border);
+      padding: 12px 16px;
+      border-radius: 16px;
+      font-size: 0.9rem;
+      font-family: var(--font-body);
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+    }
+
+    .quiz-opt-btn:active {
+      transform: scale(0.97);
+      background: var(--rose-pink);
+      color: #fff;
+    }
+
+    .quiz-popup-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-radius: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.9);
+      transition: all 0.3s ease;
+    }
+
+    .quiz-popup-overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+
+    .popup-gif {
+      width: 90px;
+      height: 90px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 20px rgba(255, 79, 129, 0.25);
+    }
+
+    .popup-msg {
+      font-size: 1.3rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       PAGE 6: MEMORIES
+       ========================================================================== */
+    .memories-card {
+      max-width: 460px;
+      width: 100%;
+      padding: 20px 16px;
+    }
+
+    .polaroid-scroll-container {
+      width: 100%;
+      max-height: 60vh;
+      overflow-y: auto;
+      padding: 10px 8px 20px 8px;
+      -webkit-overflow-scrolling: touch;
+      margin-bottom: 10px;
+    }
+
+    .polaroid-scroll-container::-webkit-scrollbar {
+      width: 5px;
+    }
+    .polaroid-scroll-container::-webkit-scrollbar-thumb {
+      background: var(--rose-pink);
+      border-radius: 10px;
+    }
+
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      width: 100%;
+    }
+
+    .polaroid-card {
+      background: #FFFFFF;
+      padding: 8px 8px 14px 8px;
+      border-radius: 6px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .polaroid-card:nth-child(odd) { transform: rotate(-2.5deg); }
+    .polaroid-card:nth-child(even) { transform: rotate(2.5deg); }
+
+    .polaroid-card:hover {
+      transform: scale(1.05) rotate(0deg);
+      z-index: 5;
+      box-shadow: 0 12px 24px rgba(255, 79, 129, 0.25);
+    }
+
+    .polaroid-img {
+      width: 100%;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+
+    .polaroid-caption {
+      font-family: var(--font-handwriting);
+      font-size: 1.05rem;
+      color: #333;
+      text-align: center;
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    .photo-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(12px);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      padding: 20px;
+    }
+
+    .photo-modal.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-content {
+      background: #fff;
+      padding: 16px 16px 28px 16px;
+      border-radius: 12px;
+      max-width: 90vw;
+      max-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+      transform: scale(0.85);
+      transition: transform 0.3s ease;
+    }
+
+    .photo-modal.active .modal-content {
+      transform: scale(1);
+    }
+
+    .modal-img {
+      max-width: 100%;
+      max-height: 60vh;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .modal-caption {
+      font-family: var(--font-handwriting);
+      font-size: 1.6rem;
+      color: #333;
+      margin-top: 14px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .close-modal-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 2px solid #fff;
+      color: #fff;
+      font-size: 1.5rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+    }
+
+    /* ==========================================================================
+       PAGE 7: ENHANCED ENVELOPE LOVE LETTER
+       ========================================================================== */
+    .letter-envelope-container {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(135deg, #FFFDF9 0%, #FFF3F6 100%);
+      border: 2px solid rgba(255, 122, 162, 0.4);
+      border-radius: 24px;
+      box-shadow: 0 20px 50px rgba(255, 79, 129, 0.22);
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, #e53935, #8e0000);
+      border-radius: 50%;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFD700;
+      font-size: 1.3rem;
+      border: 2px solid #b71c1c;
+      z-index: 5;
+      animation: pulseGlow 2s infinite ease-in-out;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 6px 15px rgba(229, 57, 53, 0.4); }
+      50% { box-shadow: 0 6px 22px rgba(229, 57, 53, 0.8); }
+    }
+
+    .skip-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--rose-pink);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary-pink);
+      cursor: pointer;
+      z-index: 6;
+      transition: all 0.2s ease;
+    }
+
+    .skip-btn:active {
+      transform: scale(0.95);
+      background: var(--primary-pink);
+      color: #fff;
+    }
+
+    .letter-title {
+      font-family: var(--font-romantic);
+      font-size: 3rem;
+      color: var(--primary-pink);
+      margin-top: 15px;
+      margin-bottom: 12px;
+      text-align: center;
+      text-shadow: 0 2px 4px rgba(255, 79, 129, 0.15);
+    }
+
+    .letter-paper {
+      background: #FFFFFF;
+      border: 1px dashed rgba(255, 122, 162, 0.4);
+      border-radius: 16px;
+      padding: 18px 16px;
+      width: 100%;
+      height: 270px;
+      overflow-y: auto;
+      box-shadow: inset 0 0 10px rgba(255, 240, 245, 0.8);
+      position: relative;
+    }
+
+    .letter-paper::-webkit-scrollbar {
+      width: 5px;
+    }
+    .letter-paper::-webkit-scrollbar-thumb {
+      background: var(--rose-pink);
+      border-radius: 10px;
+    }
+
+    .typing-text {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      line-height: 1.85;
+      color: #2D2525;
+      white-space: pre-line;
+      font-weight: 400;
+    }
+
+    .typing-cursor::after {
+      content: '💖';
+      display: inline-block;
+      margin-left: 3px;
+      animation: blinkCursor 0.7s infinite alternate;
+      font-size: 0.9rem;
+    }
+
+    @keyframes blinkCursor {
+      0% { opacity: 0.2; transform: scale(0.8); }
+      100% { opacity: 1; transform: scale(1.1); }
+    }
+
+    @media (max-width: 768px) {
+      .timeline::before { left: 18px; }
+      .timeline-item, .timeline-item:nth-child(even) {
+        width: 100%;
+        margin-left: 0;
+        padding-left: 45px;
+        padding-right: 0;
+      }
+      .timeline-dot, .timeline-item:nth-child(even) .timeline-dot {
+        left: 9px;
+        right: auto;
+      }
+      .bday-title { font-size: 1.35rem; }
+      .bday-name { font-size: 3.2rem; }
+      .pass-title { font-size: 2.6rem; }
+      .letter-title { font-size: 2.5rem; }
+      .letter-paper { height: 250px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Background Elements -->
+  <div id="bg-canvas-container">
+    <div class="blur-circle circle-1"></div>
+    <div class="blur-circle circle-2"></div>
+  </div>
+
+  <!-- PHOTO ZOOM MODAL OVERLAY -->
+  <div class="photo-modal" id="photo-modal">
+    <button class="close-modal-btn" onclick="closePhotoModal()">✕</button>
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <img id="modal-img" class="modal-img" src="" alt="Zoomed Photo">
+      <div id="modal-caption" class="modal-caption">Memory Caption</div>
+    </div>
+  </div>
+
+  <!-- PAGE 1: PASSWORD PAGE -->
+  <section class="page active" id="page-1">
+    <div class="glass-card" id="pass-card">
+      <h1 class="pass-title">Heyy sweety one small surprise for u ♥️</h1>
+      <p class="pass-subtitle">Enter our secret passcode to unlock</p>
+      
+      <div class="pin-display">
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
+      </div>
+
+      <div class="numpad">
+        <button class="num-btn" onclick="pressKey('1')">1</button>
+        <button class="num-btn" onclick="pressKey('2')">2</button>
+        <button class="num-btn" onclick="pressKey('3')">3</button>
+        <button class="num-btn" onclick="pressKey('4')">4</button>
+        <button class="num-btn" onclick="pressKey('5')">5</button>
+        <button class="num-btn" onclick="pressKey('6')">6</button>
+        <button class="num-btn" onclick="pressKey('7')">7</button>
+        <button class="num-btn" onclick="pressKey('8')">8</button>
+        <button class="num-btn" onclick="pressKey('9')">9</button>
+        <button class="num-btn action-btn" onclick="clearPin()">Clear</button>
+        <button class="num-btn" onclick="pressKey('0')">0</button>
+        <button class="num-btn action-btn" onclick="deletePin()">Del</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 2: FRIENDSHIP DAY POP -->
+  <section class="page" id="page-2">
+    <div class="glass-card">
+      <div class="bday-title" id="bday-title-container"></div>
+      <div class="bday-name">My Sweety ❤️</div>
+      <p class="wish-text">
+        12 years of holding hands, sharing secrets, and growing up together♥️
+        Through every change in life, your hand has always been in mine 🥹
+        12 years is just the start, I cannot wait for a lifetime more with you🫂
+        No matter how far apart we are, you are always close to my heart ♥️
+      </p>
+      <button class="btn-primary" onclick="goToPage(3)">
+        Enter Our Journey Click ➔
+      </button>
+    </div>
+  </section>
+
+  <!-- PAGE 3: OUR JOURNEY (TIMELINE) -->
+  <section class="page" id="page-3">
+    <h2 class="section-title" style="margin-top: 30px;">Our Beautiful Journey ❤️</h2>
+    <div class="timeline">
+      
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="journey-card">
+          <img src="assets/img-1.jpg" alt="First Met" class="journey-img">
+          <span class="journey-date">My World</span>
+          <h3 class="journey-title">The Fav day</h3>
+          <p class="journey-desc">One of our fav day out ♥️ more funs, emotions, fights 😂 can't forget this day in our life</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="journey-card">
+          <img src="assets/img-2.jpg" alt="First Date" class="journey-img">
+          <span class="journey-date">My Everything</span>
+          <h3 class="journey-title">Forever Journey</h3>
+          <p class="journey-desc">In childhood our journey had started here and now it ends up in a same place 14 years of bus journey 🥹 our daily mrng and eve 30 mins travel was the biggest emotions in our lifetime</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="journey-card">
+          <img src="assets/img-3.jpg" alt="Late Night Calls" class="journey-img">
+          <span class="journey-date">Memories</span>
+          <h3 class="journey-title">Among millions of memories life will give me</h3>
+          <p class="journey-desc">Our first day out ♥️ after surviving 12 years together 👯</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="journey-card">
+          <img src="assets/img-4.jpg" alt="First Trip" class="journey-img">
+          <span class="journey-date">Lifetime Moments</span>
+          <h3 class="journey-title">Bench partners♥️🫶</h3>
+          <p class="journey-desc">2 years Bench partners♥️🫶 We started as strangers sharing a wooden desk. Two years later, we are partners in crime🥹The lessons taught in class might fade, but the memories made on this bench will last a lifetime 😂🫂</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="journey-card">
+          <img src="assets/img-5.jpg" alt="Hard Times" class="journey-img">
+          <span class="journey-date">Together</span>
+          <h3 class="journey-title">Panipoori</h3>
+          <p class="journey-desc">Our forever spot after school time gets over 🥰♥️pani poori 😂</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="journey-card">
+          <img src="assets/img-6.jpg" alt="Forever" class="journey-img">
+          <span class="journey-date">Forever & Always</span>
+          <h3 class="journey-title">Beautiful Journey</h3>
+          <p class="journey-desc">These was our beautiful journey together from sharing middle seat to life 🥰 Twinning forever 👯till more memories to go.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <button class="btn-primary" style="margin-bottom: 40px;" onclick="goToPage(4)">
+      Scratch The Love ❤️
+    </button>
+  </section>
+
+  <!-- PAGE 4: SCRATCH CARD -->
+  <section class="page" id="page-4">
+    <div class="glass-card">
+      <h2 class="section-title" style="margin-bottom: 4px;">Scratch The Card ❤️</h2>
+      <p style="font-size: 0.85rem; color: #666; margin-bottom: 12px;">Rub the golden surface to reveal the secret</p>
+
+      <div class="scratch-wrapper">
+        <div class="scratch-inner-frame" id="scratch-inner-frame">
+          <div class="scratch-voucher" id="scratch-voucher">
+            <div class="voucher-title">Sweety</div>
+            <div class="voucher-sub">
+              உடன்பிறவா தங்கையாய் கிடைத்த அழகிய வரமே, என் ஒவ்வொரு சிரிப்பிலும் வாழும் அன்புத் தோழியே
+            </div>
+          </div>
+          <canvas class="scratch-canvas" id="scratch-canvas" width="254" height="254"></canvas>
+        </div>
+      </div>
+
+      <button class="btn-primary" id="quiz-btn" style="display: none;" onclick="goToPage(5)">
+        Love Quiz ❤️
+      </button>
+    </div>
+  </section>
+
+  <!-- PAGE 5: LOVE QUIZ -->
+  <section class="page" id="page-5">
+    <div class="glass-card quiz-card" id="quiz-card-container">
+      <h2 class="section-title" style="margin-bottom: 10px;">Love Quiz ❤️</h2>
+      
+      <div id="quiz-body" style="width: 100%;">
+        <div class="quiz-progress-container">
+          <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+        </div>
+
+        <div class="quiz-question" id="quiz-question">Loading Question...</div>
+        <div class="quiz-options" id="quiz-options"></div>
+      </div>
+
+      <div class="quiz-popup-overlay" id="quiz-popup">
+        <img id="popup-gif" class="popup-gif" src="" alt="Response GIF">
+        <div id="popup-msg" class="popup-msg"></div>
+      </div>
+
+      <div id="quiz-result" style="display: none; text-align: center; width: 100%;">
+        <img id="result-gif" class="popup-gif" style="width: 110px; height: 110px;" src="" alt="Result GIF">
+        <h3 id="result-message" style="font-size: 1.3rem; margin: 12px 0; color: var(--primary-pink);">Result</h3>
+        <button class="btn-primary" onclick="goToPage(6)">
+          Our Memories 📸
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 6: OUR MEMORIES -->
+  <section class="page" id="page-6">
+    <div class="glass-card memories-card">
+      <h2 class="section-title" style="margin-bottom: 4px;">Our Memories 📸</h2>
+      <p style="font-size: 0.85rem; color: #666; margin-bottom: 12px;">Scroll down inside to view & click to zoom!</p>
+
+      <div class="polaroid-scroll-container">
+        <div class="polaroid-grid" id="polaroid-grid"></div>
+      </div>
+
+      <button class="btn-primary" onclick="goToPage(7)">
+        Love Letter ❤️
+      </button>
+    </div>
+  </section>
+
+  <!-- PAGE 7: ROMANTIC LOVE LETTER -->
+  <section class="page" id="page-7">
+    <div class="letter-envelope-container">
+      <div class="wax-seal">❤️</div>
+      <button class="skip-btn" id="skip-btn" onclick="skipLetter()">Skip Typing ⚡</button>
+      <div class="letter-title">My Precious Gift ❤️</div>
+      
+      <div class="letter-paper" id="letter-paper-scroll">
+        <div class="typing-text typing-cursor" id="letter-content"></div>
+      </div>
+
+      <div style="text-align: center; width: 100%; margin-top: 12px;">
+        <button class="btn-primary" onclick="loopToStart()">
+          Love Loop ❤️ (Restart)
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const SECRET_PIN = "2012";
+    let currentPin = "";
+    let currentPage = 1;
+
+    const memoriesData = [
+      { img: "assets/img-3.jpg", caption: "True gold 💜" },
+      { img: "assets/img-8.jpg", caption: "My girl ♥️" },
+      { img: "assets/img-6.jpg", caption: "Peace✨" },
+      { img: "assets/img-10.jpg", caption: "Chosen family👨‍👩‍👧‍👧" },
+      { img: "assets/img-11.jpg", caption: "My♥️" },
+      { img: "assets/img-12.jpg", caption: "Crime partner🥰" },
+      { img: "assets/img-13.jpg", caption: "Always us 👯" },
+      { img: "assets/img-14.jpg", caption: "My home 💖" },
+      { img: "assets/img-15.jpg", caption: "Comfort zone💙" },
+      { img: "assets/img-16.jpg", caption: "My constant ♥️" },
+      { img: "assets/img-17.jpg", caption: "Safe place ❣️" },
+      { img: "assets/img-18.jpg", caption: "Forever her 🤍" }
+    ];
+
+    function createFloatingHearts() {
+      const container = document.getElementById('bg-canvas-container');
+      const emojis = ['❤️', '💖', '🌸', '✨', '💕', '💗'];
+      
+      setInterval(() => {
+        const heart = document.createElement('div');
+        heart.className = 'floating-heart';
+        heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.fontSize = (Math.random() * 14 + 14) + 'px';
+        heart.style.animationDuration = (Math.random() * 4 + 6) + 's';
+        
+        container.appendChild(heart);
+        setTimeout(() => heart.remove(), 10000);
+      }, 1200);
+    }
+
+    function goToPage(pageNumber) {
+      const oldPage = document.getElementById(`page-${currentPage}`);
+      const newPage = document.getElementById(`page-${pageNumber}`);
+      
+      if (oldPage) oldPage.classList.remove('active');
+      
+      setTimeout(() => {
+        if (newPage) newPage.classList.add('active');
+        currentPage = pageNumber;
+
+        if (pageNumber === 2) initPage2();
+        if (pageNumber === 3) initTimelineScroll();
+        if (pageNumber === 4) initScratchCard();
+        if (pageNumber === 5) initQuiz();
+        if (pageNumber === 6) initMemoriesGrid();
+        if (pageNumber === 7) initTypewriter();
+      }, 250);
+    }
+
+    function updatePinDisplay() {
+      const dots = document.querySelectorAll('.pin-dot');
+      dots.forEach((dot, idx) => {
+        if (idx < currentPin.length) {
+          dot.classList.add('filled');
+        } else {
+          dot.classList.remove('filled');
+        }
+      });
+    }
+
+    function pressKey(num) {
+      if (currentPin.length < 4) {
+        currentPin += num;
+        updatePinDisplay();
+        if (currentPin.length === 4) {
+          checkPin();
+        }
+      }
+    }
+
+    function deletePin() {
+      if (currentPin.length > 0) {
+        currentPin = currentPin.slice(0, -1);
+        updatePinDisplay();
+      }
+    }
+
+    function clearPin() {
+      currentPin = "";
+      updatePinDisplay();
+    }
+
+    function checkPin() {
+      const card = document.getElementById('pass-card');
+      if (currentPin === SECRET_PIN) {
+        goToPage(2);
+      } else {
+        card.classList.add('shake');
+        setTimeout(() => {
+          card.classList.remove('shake');
+          clearPin();
+        }, 500);
+      }
+    }
+
+    function initPage2() {
+      if (typeof confetti === 'function') {
+        confetti({ particleCount: 35, spread: 50, origin: { y: 0.6 } });
+      }
+
+      const titleContainer = document.getElementById('bday-title-container');
+      titleContainer.innerHTML = '';
+      const text = "Happieeee Friendship Day";
+      
+      text.split('').forEach((char, idx) => {
+        const span = document.createElement('span');
+        span.innerText = char === ' ' ? '\u00A0' : char;
+        span.style.animationDelay = `${idx * 0.05}s`;
+        titleContainer.appendChild(span);
+      });
+    }
+
+    function initTimelineScroll() {
+      const items = document.querySelectorAll('.timeline-item');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.1 });
+
+      items.forEach(item => observer.observe(item));
+    }
+
+    let scratchInitialized = false;
+
+    function initScratchCard() {
+      if (scratchInitialized) return;
+      scratchInitialized = true;
+
+      const canvas = document.getElementById('scratch-canvas');
+      const ctx = canvas.getContext('2d');
+      const innerFrame = document.getElementById('scratch-inner-frame');
+      const quizBtn = document.getElementById('quiz-btn');
+
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, '#FFE066');
+      grad.addColorStop(0.5, '#F5AF19');
+      grad.addColorStop(1, '#E65C00');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+      ctx.lineWidth = 4;
+      for (let i = -canvas.width; i < canvas.width * 2; i += 16) {
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i + canvas.height, canvas.height);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 18px Outfit';
+      ctx.textAlign = 'center';
+      ctx.fillText('✨ SCRATCH HERE ✨', canvas.width / 2, canvas.height / 2);
+
+      let isScratching = false;
+      let lastCheckTime = 0;
+
+      function getScratchPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - rect.left, y: clientY - rect.top };
+      }
+
+      function scratch(e) {
+        if (!isScratching) return;
+        const pos = getScratchPos(e);
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, 22, 0, Math.PI * 2);
+        ctx.fill();
+
+        const now = Date.now();
+        if (now - lastCheckTime > 150) {
+          lastCheckTime = now;
+          checkScratchPercentage();
+        }
+      }
+
+      function checkScratchPercentage() {
+        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const pixels = imageData.data;
+        let cleared = 0;
+        
+        for (let i = 3; i < pixels.length; i += 16) {
+          if (pixels[i] === 0) cleared++;
+        }
+
+        const percentage = (cleared / (pixels.length / 16)) * 100;
+        if (percentage > 40) {
+          canvas.style.opacity = '0';
+          setTimeout(() => canvas.remove(), 400);
+          
+          // Trigger Card Reveal UI Animation
+          innerFrame.classList.add('reveal-pop');
+          quizBtn.style.display = 'inline-flex';
+          
+          if (typeof confetti === 'function') {
+            confetti({ particleCount: 30, spread: 60, origin: { y: 0.5 } });
+          }
+        }
+      }
+
+      canvas.addEventListener('mousedown', (e) => { isScratching = true; scratch(e); });
+      canvas.addEventListener('mousemove', scratch);
+      window.addEventListener('mouseup', () => isScratching = false);
+
+      canvas.addEventListener('touchstart', (e) => { isScratching = true; scratch(e); }, { passive: true });
+      canvas.addEventListener('touchmove', scratch, { passive: true });
+      window.addEventListener('touchend', () => isScratching = false);
+    }
+
+    /* PAGE 5: LOVE QUIZ */
+    const quizData = [
+      { question: "Who is my most fav person?? ", options: ["Rithikka", "Lakshita", "Lathish", "None of these"], correct: 1 },
+      { question: "Which thing i like most about you? ", options: ["Supportive 🤍", "Roasting ", "Open hearted", "Angry"], correct: 2 },
+      { question: "What you do that makes me happy ?", options: ["Roasting others", "Helping minded", " Funny type ", "Nothing"], correct: 0 },
+      { question: "What if suddenly you're not there in my life?", options: ["Try to Move on", "Be silent by not speaking with any one", " Crying daily", "Angry Always"], correct: 2 },
+      { question: "What matter I'll be thinking daily that i didn't get it ?", options: ["Outing with u daily", "Being in same house ", " Meeting you daily ", "Calling & Texting"], correct: 1 }
+    ];
+
+    let currentQ = 0;
+    let score = 0;
+
+    function initQuiz() {
+      currentQ = 0;
+      score = 0;
+      document.getElementById('quiz-body').style.display = 'block';
+      document.getElementById('quiz-result').style.display = 'none';
+      document.getElementById('quiz-popup').classList.remove('show');
+      loadQuestion();
+    }
+
+    function updateProgressBar() {
+      const fillBar = document.getElementById('quiz-progress-fill');
+      const progressPercent = ((currentQ + 1) / quizData.length) * 100;
+      fillBar.style.width = `${progressPercent}%`;
+    }
+
+    function loadQuestion() {
+      updateProgressBar();
+      const q = quizData[currentQ];
+      document.getElementById('quiz-question').innerText = `${currentQ + 1}. ${q.question}`;
+      
+      const optsContainer = document.getElementById('quiz-options');
+      optsContainer.innerHTML = '';
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-opt-btn';
+        btn.innerText = opt;
+        btn.onclick = () => selectAnswer(idx);
+        optsContainer.appendChild(btn);
+      });
+    }
+
+    function selectAnswer(index) {
+      const q = quizData[currentQ];
+      const popup = document.getElementById('quiz-popup');
+      const popupMsg = document.getElementById('popup-msg');
+      const popupGif = document.getElementById('popup-gif');
+
+      if (q.correct === "ALL" || index === q.correct) {
+        score++;
+        popupMsg.innerText = "✅ Correct Answer ❤️";
+        popupMsg.style.color = "#2e7d32";
+        popupGif.src = "assets/happy-dudu.gif";
+      } else {
+        popupMsg.innerText = "❌ Wrong Answer";
+        popupMsg.style.color = "#c62828";
+        popupGif.src = "assets/sad-bubu.gif";
+      }
+
+      popup.classList.add('show');
+
+      setTimeout(() => {
+        popup.classList.remove('show');
+        currentQ++;
+        if (currentQ < quizData.length) {
+          loadQuestion();
+        } else {
+          showQuizResults();
+        }
+      }, 1200);
+    }
+
+    function showQuizResults() {
+      document.getElementById('quiz-body').style.display = 'none';
+      const resultDiv = document.getElementById('quiz-result');
+      const resMessage = document.getElementById('result-message');
+      const resGif = document.getElementById('result-gif');
+      resultDiv.style.display = 'block';
+
+      const percentage = (score / quizData.length) * 100;
+
+      if (percentage <= 20) {
+        resMessage.innerText = "20% - You need to know me better! 😭";
+        resGif.src = "assets/angry.gif";
+      } else if (percentage <= 40) {
+        resMessage.innerText = "40% - Getting there! 😢";
+        resGif.src = "assets/normal.gif";
+      } else if (percentage <= 60) {
+        resMessage.innerText = "60% - Nice! You know me well 😊";
+        resGif.src = "assets/normalhappy.gif";
+      } else if (percentage <= 80) {
+        resMessage.innerText = "80% - Amazing! You pay attention to us 🥰";
+        resGif.src = "assets/dudububuhappy.gif";
+      } else {
+        resMessage.innerText = "100% Perfect ❤️ You Know Me Completely!";
+        resGif.src = "assets/happy.gif";
+        if (typeof confetti === 'function') {
+          confetti({ particleCount: 40, spread: 60, origin: { y: 0.5 } });
+        }
+      }
+    }
+
+    function initMemoriesGrid() {
+      const grid = document.getElementById('polaroid-grid');
+      grid.innerHTML = '';
+
+      memoriesData.forEach((item) => {
+        const card = document.createElement('div');
+        card.className = 'polaroid-card';
+        card.onclick = () => openPhotoModal(item.img, item.caption);
+
+        card.innerHTML = `
+          <img src="${item.img}" alt="${item.caption}" class="polaroid-img">
+          <div class="polaroid-caption">${item.caption}</div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function openPhotoModal(imgSrc, caption) {
+      const modal = document.getElementById('photo-modal');
+      document.getElementById('modal-img').src = imgSrc;
+      document.getElementById('modal-caption').innerText = caption;
+      modal.classList.add('active');
+    }
+
+    function closePhotoModal() {
+      document.getElementById('photo-modal').classList.remove('active');
+    }
+
+    document.getElementById('photo-modal').addEventListener('click', closePhotoModal);
+
+    const letterText = `A small letter for my girl🥹
+
+14 years of fun, laughter,emotions,fights,jokes🩷
+
+We have grown up from goofy kids into the people we are today, hand in hand👯
+
+Out of all the things time has changed in 14 years, our bond is the only thing that only got stronger 
+
+🫶🥹From silly secrets we whispered 14 years ago to serious life talks today, 
+
+we really have done it all together♥lovee you lotzz 🫂
+
+Happieee friendship day machii ♥`;
+
+    let letterIdx = 0;
+    let typingTimer = null;
+
+    function initTypewriter() {
+      const container = document.getElementById('letter-content');
+      const paperScroll = document.getElementById('letter-paper-scroll');
+      const skipBtn = document.getElementById('skip-btn');
+      
+      container.innerText = "";
+      container.classList.add('typing-cursor');
+      letterIdx = 0;
+      skipBtn.style.display = 'inline-block';
+
+      if (typingTimer) clearInterval(typingTimer);
+
+      typingTimer = setInterval(() => {
+        if (letterIdx < letterText.length) {
+          container.innerText += letterText.charAt(letterIdx);
+          letterIdx++;
+          paperScroll.scrollTop = paperScroll.scrollHeight;
+        } else {
+          clearInterval(typingTimer);
+          container.classList.remove('typing-cursor');
+          skipBtn.style.display = 'none';
+        }
+      }, 35);
+    }
+
+    function skipLetter() {
+      if (typingTimer) clearInterval(typingTimer);
+      const container = document.getElementById('letter-content');
+      const paperScroll = document.getElementById('letter-paper-scroll');
+      
+      container.innerText = letterText;
+      container.classList.remove('typing-cursor');
+      document.getElementById('skip-btn').style.display = 'none';
+      paperScroll.scrollTop = paperScroll.scrollHeight;
+    }
+
+    function loopToStart() {
+      clearPin();
+      scratchInitialized = false;
+      const innerFrame = document.getElementById('scratch-inner-frame');
+      if (innerFrame) innerFrame.classList.remove('reveal-pop');
+      goToPage(1);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      createFloatingHearts();
+    });
+  </script>
+</body>
+</html>
